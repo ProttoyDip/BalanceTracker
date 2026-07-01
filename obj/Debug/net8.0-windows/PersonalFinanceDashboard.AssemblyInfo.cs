@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("PersonalFinanceDashboard")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2a75b71b20393c98bd2fdde1eeca1c11e51986b3")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+1566090618d8ad283d73b71a13661a8fd3bb1f9d")]
 [assembly: System.Reflection.AssemblyProductAttribute("PersonalFinanceDashboard")]
 [assembly: System.Reflection.AssemblyTitleAttribute("PersonalFinanceDashboard")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
