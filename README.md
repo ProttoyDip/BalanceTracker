@@ -173,12 +173,4 @@ Debt-related data is stored in a SQL Server database named `PersonalFinanceDashb
 - Modal form handling.
 - Basic financial calculation logic.
 
-## Author
 
-Name:
-
-Student ID:
-
-Course:
-
-University:
