@@ -15,14 +15,15 @@ namespace PersonalFinanceDashboard
         private TabPage tabFinance = null!;
         private TabPage tabDebtTracker = null!;
 
-        private Label lblTotalIncome = null!;
-        private Label lblTotalExpenses = null!;
-        private Label lblNetBalance = null!;
-        private ComboBox cmbFinanceType = null!;
-        private TextBox txtFinanceAmount = null!;
-        private TextBox txtFinanceCategory = null!;
-        private DateTimePicker dtpFinanceDate = null!;
-        private TextBox txtFinanceNote = null!;
+        private Label lblTotalIncomeValue = null!;
+        private Label lblTotalExpensesValue = null!;
+        private Label lblNetBalanceValue = null!;
+        private TextBox txtAmount = null!;
+        private ComboBox cmbCategory = null!;
+        private RadioButton rbIncome = null!;
+        private RadioButton rbExpense = null!;
+        private DateTimePicker dtpTransactionDate = null!;
+        private TextBox txtNotes = null!;
         private Button btnAddTransaction = null!;
         private Button btnDeleteTransaction = null!;
         private DataGridView dgvTransactions = null!;
@@ -30,7 +31,7 @@ namespace PersonalFinanceDashboard
         private TextBox txtDebtName = null!;
         private TextBox txtDebtAmount = null!;
         private TextBox txtInterestRate = null!;
-        private DateTimePicker dtpDueDate = null!;
+        private DateTimePicker dtpDebtDueDate = null!;
         private ComboBox cmbDebtType = null!;
         private Button btnAddDebt = null!;
         private Button btnMakePayment = null!;
@@ -134,7 +135,7 @@ namespace PersonalFinanceDashboard
             };
             financeLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 300F));
             financeLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
-            financeLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 92F));
+            financeLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 88F));
             financeLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
 
             TableLayoutPanel summaryLayout = new TableLayoutPanel
@@ -148,14 +149,17 @@ namespace PersonalFinanceDashboard
             summaryLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.33F));
             summaryLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.34F));
 
-            lblTotalIncome = CreateSummaryCard(summaryLayout, "Total Income", 0);
-            lblTotalExpenses = CreateSummaryCard(summaryLayout, "Total Expenses", 1);
-            lblNetBalance = CreateSummaryCard(summaryLayout, "Net Balance", 2);
+            lblTotalIncomeValue = CreateSummaryCard(summaryLayout, "Total Income", 0);
+            lblTotalExpensesValue = CreateSummaryCard(summaryLayout, "Total Expenses", 1);
+            lblNetBalanceValue = CreateSummaryCard(summaryLayout, "Net Balance", 2);
+            lblTotalIncomeValue.ForeColor = Color.FromArgb(36, 121, 87);
+            lblTotalExpensesValue.ForeColor = Color.FromArgb(176, 58, 46);
 
             ModernCardPanel addTransactionCard = new ModernCardPanel
             {
                 Dock = DockStyle.Fill,
-                Margin = new Padding(0, 0, 12, 0)
+                Margin = new Padding(0, 0, 12, 0),
+                Padding = new Padding(14, 12, 14, 12)
             };
 
             TableLayoutPanel addTransactionLayout = new TableLayoutPanel
@@ -165,35 +169,59 @@ namespace PersonalFinanceDashboard
                 RowCount = 14
             };
             addTransactionLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
-            addTransactionLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 34F));
-            AddFieldRows(addTransactionLayout, 6);
+            addTransactionLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 36F));
+            addTransactionLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 21F));
+            addTransactionLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 32F));
+            addTransactionLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 21F));
+            addTransactionLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 32F));
+            addTransactionLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 21F));
+            addTransactionLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 32F));
+            addTransactionLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 21F));
+            addTransactionLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 32F));
+            addTransactionLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 21F));
+            addTransactionLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 32F));
+            addTransactionLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 10F));
+            addTransactionLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 40F));
             addTransactionLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
 
-            Label transactionTitle = CreateSectionTitle("Add Transaction");
-            cmbFinanceType = CreateComboBox();
-            cmbFinanceType.Items.AddRange(new object[] { "Income", "Expense" });
-            cmbFinanceType.SelectedIndex = 0;
+            Label transactionTitle = CreateSectionTitle("+ Add Transaction");
+            txtAmount = CreateTextBox();
+            cmbCategory = CreateComboBox();
+            cmbCategory.Items.AddRange(new object[] { "Salary", "Freelance", "Food", "Transport", "Utilities", "Other" });
+            cmbCategory.SelectedIndex = -1;
 
-            txtFinanceAmount = CreateTextBox();
-            txtFinanceCategory = CreateTextBox();
-            dtpFinanceDate = CreateDatePicker();
-            txtFinanceNote = CreateTextBox();
-            btnAddTransaction = CreateModernButton("Add Transaction", Color.FromArgb(36, 121, 87));
+            FlowLayoutPanel transactionTypePanel = new FlowLayoutPanel
+            {
+                Dock = DockStyle.Fill,
+                FlowDirection = FlowDirection.LeftToRight,
+                Margin = new Padding(0, 2, 0, 7),
+                WrapContents = false
+            };
+            rbIncome = CreateRadioButton("Income");
+            rbExpense = CreateRadioButton("Expense");
+            rbIncome.Checked = true;
+            transactionTypePanel.Controls.Add(rbIncome);
+            transactionTypePanel.Controls.Add(rbExpense);
+
+            dtpTransactionDate = CreateDatePicker();
+            txtNotes = CreateTextBox();
+            btnAddTransaction = CreateModernButton("+ Add Transaction", Color.FromArgb(36, 121, 87));
             btnAddTransaction.Click += btnAddTransaction_Click;
 
             addTransactionLayout.Controls.Add(transactionTitle, 0, 0);
-            AddLabelAndControl(addTransactionLayout, "Type", cmbFinanceType, 1);
-            AddLabelAndControl(addTransactionLayout, "Amount", txtFinanceAmount, 3);
-            AddLabelAndControl(addTransactionLayout, "Category", txtFinanceCategory, 5);
-            AddLabelAndControl(addTransactionLayout, "Date", dtpFinanceDate, 7);
-            AddLabelAndControl(addTransactionLayout, "Note", txtFinanceNote, 9);
-            addTransactionLayout.Controls.Add(btnAddTransaction, 0, 11);
+            AddLabelAndControl(addTransactionLayout, "Amount (Tk)", txtAmount, 1);
+            AddLabelAndControl(addTransactionLayout, "Category", cmbCategory, 3);
+            AddLabelAndControl(addTransactionLayout, "Type", transactionTypePanel, 5);
+            AddLabelAndControl(addTransactionLayout, "Date", dtpTransactionDate, 7);
+            AddLabelAndControl(addTransactionLayout, "Notes (optional)", txtNotes, 9);
+            addTransactionLayout.Controls.Add(btnAddTransaction, 0, 12);
             addTransactionCard.Controls.Add(addTransactionLayout);
 
             ModernCardPanel transactionsCard = new ModernCardPanel
             {
                 Dock = DockStyle.Fill,
-                Margin = new Padding(0)
+                Margin = new Padding(0),
+                Padding = new Padding(14, 12, 14, 12)
             };
 
             TableLayoutPanel transactionsLayout = new TableLayoutPanel
@@ -202,19 +230,30 @@ namespace PersonalFinanceDashboard
                 Dock = DockStyle.Fill,
                 RowCount = 3
             };
-            transactionsLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 34F));
+            transactionsLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 36F));
             transactionsLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            transactionsLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 42F));
+            transactionsLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 48F));
 
             dgvTransactions = CreateDataGridView();
-            btnDeleteTransaction = CreateModernButton("Delete Selected", Color.FromArgb(176, 58, 46));
-            btnDeleteTransaction.Dock = DockStyle.Right;
-            btnDeleteTransaction.Width = 150;
+            Panel deleteButtonPanel = new Panel
+            {
+                Dock = DockStyle.Fill,
+                Padding = new Padding(0, 10, 0, 0)
+            };
+            btnDeleteTransaction = CreateOutlineButton("Delete Selected", Color.FromArgb(176, 58, 46));
+            btnDeleteTransaction.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnDeleteTransaction.Location = new Point(0, 10);
+            btnDeleteTransaction.Size = new Size(142, 34);
             btnDeleteTransaction.Click += btnDeleteTransaction_Click;
+            deleteButtonPanel.Controls.Add(btnDeleteTransaction);
+            deleteButtonPanel.Resize += (_, _) =>
+            {
+                btnDeleteTransaction.Left = deleteButtonPanel.ClientSize.Width - btnDeleteTransaction.Width;
+            };
 
             transactionsLayout.Controls.Add(CreateSectionTitle("Transactions"), 0, 0);
             transactionsLayout.Controls.Add(dgvTransactions, 0, 1);
-            transactionsLayout.Controls.Add(btnDeleteTransaction, 0, 2);
+            transactionsLayout.Controls.Add(deleteButtonPanel, 0, 2);
             transactionsCard.Controls.Add(transactionsLayout);
 
             financeLayout.Controls.Add(summaryLayout, 0, 0);
@@ -233,32 +272,35 @@ namespace PersonalFinanceDashboard
                 Dock = DockStyle.Fill,
                 RowCount = 2
             };
-            debtLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 310F));
+            debtLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 184F));
             debtLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
             debtLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            debtLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 86F));
+            debtLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 96F));
 
             ModernCardPanel addDebtCard = new ModernCardPanel
             {
                 Dock = DockStyle.Fill,
-                Margin = new Padding(0, 0, 12, 12)
+                Margin = new Padding(0, 0, 12, 12),
+                Padding = new Padding(12)
             };
 
             TableLayoutPanel addDebtLayout = new TableLayoutPanel
             {
                 ColumnCount = 1,
                 Dock = DockStyle.Fill,
-                RowCount = 16
+                RowCount = 14
             };
             addDebtLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
-            addDebtLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 34F));
-            AddFieldRows(addDebtLayout, 6);
+            addDebtLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 38F));
+            AddFieldRows(addDebtLayout, 5);
+            addDebtLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 8F));
+            addDebtLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 38F));
             addDebtLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
 
             txtDebtName = CreateTextBox();
             txtDebtAmount = CreateTextBox();
             txtInterestRate = CreateTextBox();
-            dtpDueDate = CreateDatePicker();
+            dtpDebtDueDate = CreateDatePicker();
             cmbDebtType = CreateComboBox();
             cmbDebtType.Items.AddRange(new object[] { "I Owe", "Owed to Me" });
             cmbDebtType.SelectedIndex = -1;
@@ -267,18 +309,19 @@ namespace PersonalFinanceDashboard
             btnAddDebt.Click += btnAddDebt_Click;
 
             addDebtLayout.Controls.Add(CreateSectionTitle("Add Debt Record"), 0, 0);
-            AddLabelAndControl(addDebtLayout, "Creditor/Debtor Name", txtDebtName, 1);
-            AddLabelAndControl(addDebtLayout, "Total Debt Amount", txtDebtAmount, 3);
+            AddLabelAndControl(addDebtLayout, "Creditor / Debtor Name", txtDebtName, 1);
+            AddLabelAndControl(addDebtLayout, "Total Amount (Tk)", txtDebtAmount, 3);
             AddLabelAndControl(addDebtLayout, "Interest Rate (%)", txtInterestRate, 5);
-            AddLabelAndControl(addDebtLayout, "Due Date", dtpDueDate, 7);
+            AddLabelAndControl(addDebtLayout, "Due Date", dtpDebtDueDate, 7);
             AddLabelAndControl(addDebtLayout, "Debt Type", cmbDebtType, 9);
-            addDebtLayout.Controls.Add(btnAddDebt, 0, 11);
+            addDebtLayout.Controls.Add(btnAddDebt, 0, 12);
             addDebtCard.Controls.Add(addDebtLayout);
 
             ModernCardPanel debtsCard = new ModernCardPanel
             {
                 Dock = DockStyle.Fill,
-                Margin = new Padding(0, 0, 0, 12)
+                Margin = new Padding(0, 0, 0, 12),
+                Padding = new Padding(12)
             };
 
             TableLayoutPanel debtsCardLayout = new TableLayoutPanel
@@ -287,7 +330,7 @@ namespace PersonalFinanceDashboard
                 Dock = DockStyle.Fill,
                 RowCount = 2
             };
-            debtsCardLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 42F));
+            debtsCardLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 40F));
             debtsCardLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
 
             TableLayoutPanel debtHeaderLayout = new TableLayoutPanel
@@ -297,12 +340,14 @@ namespace PersonalFinanceDashboard
                 RowCount = 1
             };
             debtHeaderLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
-            debtHeaderLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 130F));
-            debtHeaderLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 120F));
+            debtHeaderLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 126F));
+            debtHeaderLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 86F));
 
             btnMakePayment = CreateModernButton("Make Payment", Color.FromArgb(36, 121, 87));
+            btnMakePayment.Margin = new Padding(0, 0, 8, 6);
             btnMakePayment.Click += btnMakePayment_Click;
-            btnDeleteDebt = CreateModernButton("Delete Debt", Color.FromArgb(176, 58, 46));
+            btnDeleteDebt = CreateModernButton("Delete", Color.FromArgb(176, 58, 46));
+            btnDeleteDebt.Margin = new Padding(0, 0, 0, 6);
             btnDeleteDebt.Click += btnDeleteDebt_Click;
 
             debtHeaderLayout.Controls.Add(CreateSectionTitle("Debt Records"), 0, 0);
@@ -317,9 +362,11 @@ namespace PersonalFinanceDashboard
 
             TableLayoutPanel debtSummaryLayout = new TableLayoutPanel
             {
+                BackColor = Color.FromArgb(244, 247, 250),
                 ColumnCount = 3,
                 Dock = DockStyle.Fill,
                 Margin = new Padding(0),
+                Padding = new Padding(0, 4, 0, 0),
                 RowCount = 1
             };
             debtSummaryLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.33F));
@@ -431,6 +478,19 @@ namespace PersonalFinanceDashboard
             };
         }
 
+        private static RadioButton CreateRadioButton(string text)
+        {
+            return new RadioButton
+            {
+                AutoSize = true,
+                Font = new Font("Segoe UI", 9.5F, FontStyle.Regular, GraphicsUnit.Point),
+                ForeColor = Color.FromArgb(31, 45, 61),
+                Margin = new Padding(0, 2, 18, 0),
+                Text = text,
+                UseVisualStyleBackColor = true
+            };
+        }
+
         private static DateTimePicker CreateDatePicker()
         {
             return new DateTimePicker
@@ -444,7 +504,7 @@ namespace PersonalFinanceDashboard
 
         private static Button CreateModernButton(string text, Color backColor)
         {
-            return new Button
+            Button button = new Button
             {
                 BackColor = backColor,
                 Cursor = Cursors.Hand,
@@ -456,6 +516,29 @@ namespace PersonalFinanceDashboard
                 Text = text,
                 UseVisualStyleBackColor = false
             };
+
+            button.FlatAppearance.BorderSize = 0;
+            return button;
+        }
+
+        private static Button CreateOutlineButton(string text, Color accentColor)
+        {
+            Button button = new Button
+            {
+                BackColor = Color.White,
+                Cursor = Cursors.Hand,
+                FlatStyle = FlatStyle.Flat,
+                Font = new Font("Segoe UI Semibold", 9.5F, FontStyle.Bold, GraphicsUnit.Point),
+                ForeColor = accentColor,
+                Text = text,
+                UseVisualStyleBackColor = false
+            };
+
+            button.FlatAppearance.BorderColor = Color.FromArgb(231, 140, 140);
+            button.FlatAppearance.BorderSize = 1;
+            button.FlatAppearance.MouseDownBackColor = Color.FromArgb(255, 235, 235);
+            button.FlatAppearance.MouseOverBackColor = Color.FromArgb(255, 245, 245);
+            return button;
         }
 
         private static DataGridView CreateDataGridView()

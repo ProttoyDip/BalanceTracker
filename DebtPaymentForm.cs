@@ -78,8 +78,7 @@ namespace PersonalFinanceDashboard
 
             try
             {
-                repository.AddPayment(payment);
-                repository.UpdateDebtAmountPaid(selectedDebt.DebtId, paymentAmount);
+                repository.AddDebtPayment(payment);
                 DialogResult = DialogResult.OK;
                 Close();
             }
