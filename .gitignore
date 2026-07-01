@@ -1,64 +1,48 @@
-# Personal Finance Dashboard with Debt Management Module
-# C# Windows Forms / Visual Studio / VS Code
+# Visual Studio / .NET Windows Forms
 
-# Keep source and project files such as:
-# .sln, .csproj, .cs, .Designer.cs, .resx, .config, .settings, .sql,
-# README.md, .gitignore, and files inside the Properties/ folder.
-
-
-# Visual Studio local files
+# Visual Studio local workspace files
 .vs/
 *.user
 *.userosscache
 *.suo
 *.sln.docstates
-
-
-# VS Code local settings
-.vscode/
-!.vscode/settings.json
-!.vscode/tasks.json
-!.vscode/launch.json
-!.vscode/extensions.json
-
+*.rsuser
 
 # Build outputs
 bin/
 obj/
 Debug/
 Release/
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
 x64/
 x86/
-AnyCPU/
+ARM/
+ARM64/
 
-
-# .NET build and publish artifacts
+# .NET generated files and packages
 artifacts/
 publish/
 *.nupkg
 *.snupkg
-*.pdb
-*.dll
-*.exe
-*.deps.json
-*.runtimeconfig.json
-*.apphost.exe
-
-
-# NuGet packages and caches
-packages/
-*.nuget.props
-*.nuget.targets
 project.assets.json
 project.nuget.cache
+*.nuget.g.props
+*.nuget.g.targets
+*.nuget.dgspec.json
 
+# Compiled binaries and symbols
+*.dll
+*.exe
+*.pdb
+*.apphost.exe
+*.deps.json
+*.runtimeconfig.json
 
-# Logs
+# Logs, temporary files, and caches
 *.log
-logs/
-
-
-# Temporary and cache files
 *.tmp
 *.temp
 *.cache
@@ -66,51 +50,26 @@ logs/
 *.swp
 *.swo
 ~$*
-Thumbs.db
-Desktop.ini
-
 
 # Local database runtime files
 *.mdf
 *.ldf
 *.ndf
-*.db
-*.sqlite
-*.sqlite3
-
-
-# Screenshots and image files
-*.png
-*.jpg
-*.jpeg
-*.gif
-*.bmp
-*.webp
-*.tiff
-
-
-# Videos
-*.mp4
-*.mov
-*.avi
-*.mkv
-*.wmv
-*.webm
-
-
-# Assignment submission and office document files
-*.pdf
-*.doc
-*.docx
-*.ppt
-*.pptx
-*.xls
-*.xlsx
-*.zip
-*.rar
-*.7z
-
 
 # OS generated files
 .DS_Store
+Thumbs.db
+Desktop.ini
 ehthumbs.db
+
+# Keep important project/source files trackable
+!*.sln
+!*.csproj
+!*.cs
+!*.Designer.cs
+!*.resx
+!*.config
+!*.sql
+!README.md
+!Properties/
+!Properties/**
